@@ -1,14 +1,15 @@
-# 💬 Banglish Sentiment Studio
+# 💬 SentiBangla — Sentiment Analysis Dashboard
 
-Sentiment analysis for Romanized Bangla–English (code-mixed) text, with a Jupyter notebook and a Streamlit dashboard.
+Sentiment analysis for Romanized Bangla–English (code-mixed) text, with a Jupyter notebook and a
+Streamlit dashboard. **Upload any CSV/Excel dataset and the dashboard analyses it.**
 
 ## Highlights
-- 25,000 labelled texts (positive / neutral / negative), ~33% each
-- Cleaning pipeline: lower-casing, symbol/emoji removal, stretched-letter collapsing
-- Found and removed **~10% near-duplicates** that exact matching missed (prevents train/test leakage)
-- BoW vs TF-IDF × Naive Bayes / Logistic Regression / Linear SVM, with cross-validation
-- Sanity checks: emoji-only baseline, unseen sentences, honest discussion of why scores are ~100%
-- Streamlit app: live prediction, dashboard, model lab, data explorer, batch CSV prediction
+- 25,000 labelled sample texts (positive / neutral / negative), ~33% each
+- Cleaning pipeline + detection of **~10% near-duplicates** (removed before the split → no leakage)
+- BoW vs TF-IDF × Naive Bayes / Logistic Regression / Linear SVM, cross-validated
+- Dashboard: KPIs, sentiment trend, distribution donuts, top keywords, word frequency, insights
+- **Upload & Analyze:** auto-detects text / label / date / channel columns; predicts sentiment if no labels
+- Predict any sentence live, explore/search/export data, compare models
 
 ## Run it
 ```bash
@@ -19,12 +20,15 @@ streamlit run app.py                                 # dashboard (first start tr
 
 ## Structure
 ```
-app.py                              Streamlit app
+app.py                              Streamlit UI (black sidebar, card layout)
+core.py                             Cleaning, labelling, modelling, analytics helpers
 Banglish_Sentiment_Analysis.ipynb   Full analysis notebook
-data/Banglish_Dataset.csv           Dataset
+data/Banglish_Dataset.csv           Sample dataset
 .streamlit/config.toml              Theme
-requirements.txt
 ```
 
 ## Limitations
-The dataset is templated (few sentiment words and sentence patterns per class), so ~100% accuracy overstates real-world performance. Next step: test on independent real-world data or fine-tune XLM-R / BanglaBERT.
+- The sample data is templated, so ≈100% accuracy overstates real-world performance.
+- The built-in model is trained on Romanized Bangla–English. For other languages (e.g. English reviews)
+  upload a file **with a sentiment column** — otherwise predictions will be unreliable.
+- Bangla-script text isn't supported (only Latin letters are kept).
