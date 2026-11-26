@@ -1,0 +1,7 @@
+Feature,Model,Accuracy,Precision,Recall,F1
+TF-IDF,Logistic Regression,1.0,1.0,1.0,1.0
+TF-IDF,Linear SVM,1.0,1.0,1.0,1.0
+TF-IDF,Naive Bayes,1.0,1.0,1.0,1.0
+BoW,Logistic Regression,1.0,1.0,1.0,1.0
+BoW,Linear SVM,1.0,1.0,1.0,1.0
+BoW,Naive Bayes,1.0,1.0,1.0,1.0
